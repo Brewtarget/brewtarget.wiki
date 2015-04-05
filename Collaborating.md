@@ -61,23 +61,20 @@ When you are done with your feature1, you might want it merged back upstream. To
 
 This may require you to [resolve some conflicts](http://blog.wuwon.id.au/2010/09/painless-merge-conflict-resolution-in.html) that have occured, though usually they should be trivial. When this is done, push your branch to your personal clone and request a merge of that branch to upstream/master through the Gitorious web interface.
 
-# Merge Requests
+# Pull Requests
 
-Gitorious Merge Requests are a mechanism for code review. A merge request is a staging area for others to view your changes and provide feedback. In the Brewtarget project, a merge request can have one of several "statuses":
+GitHub Pull Requests are a mechanism for code review. A pull request is a staging area for others to view your changes and provide feedback. First, take a look at [how to write the perfect pull request](https://github.com/blog/1943-how-to-write-the-perfect-pull-request). At least one other Brewtarget team member other than the author must review each request. The reviewer(s) will inspect the code changes after applying the *Under Review* tag. The reviewer(s) will then provide comments and give a **+1** or **-1** comment. If further work is required (as denoted by **-1**), the author should make the changes and update the request. The process repeats until all the reviewers have given a **+1**.
 
-1. New (request has not been viewed)
-1. Reviewing (request is being reviewed by another team member)
-1. Revise and Resubmit (request has been reviewed and needs more work before merging)
-1. Rejected (request has been reviewed and will not be merged)
-1. Updated (author has made changes to the request for further review)
-1. Staged for Merge (review found no issue, and request will be merged)
-1. Merged (request has been merged into the baseline)
+When the request is ready, the author should squash all commits onto the current upstream/master head ([example here](http://gitready.com/advanced/2009/02/10/squashing-commits-with-rebase.html)). The squashed commit should have a commit message with the pull request number in the headline as follows:
 
-A Brewtarget team member other than the author must review each request. The reviewer will inspect the code changes after moving the status to *Reviewing*. The reviewer will then provide comments and move the status to *Revise and Resubmit*, *Rejected*, or *Staged for Merge*. If further work is required (as denoted by *Revise and Resubmit*), the author should make the changes, update the request, and move the status to *Updated*.
+    PR42: fixes #11 - crashing on doing something normal
 
-The process repeats until the status is either *Rejected* or *Staged for Merge*. If the status is *Staged for Merge*, the Brewtarget lead developer will merge the change to the baseline and move it to *Merged*.
+    This fixes the crashing on doing something normal. I had to fix:
+    - x
+    - y
+    - and z
 
-Please note that once a merge request is created, you should not merge any changes from any other branch into the request branch. This makes merge requests dependent on each other, which can get very messy. You may rebase onto the current upstream/master, but only if absolutely necessary to complete the change. If changes are required, simply continue work on the request branch independently of your other branches.
+Please note that once a pull request is created, you should not merge any changes from any other branch into the request branch. This makes merge requests dependent on each other, which can get very messy. You may rebase onto the current upstream/master, but only if absolutely necessary to complete the change. If changes are required, simply continue work on the request branch independently of your other branches.
 
 # Some tools
 One of the things I have been having a problem with is remembering what branch I am before I start editing files. I found [this](https://github.com/olivierverdier/zsh-git-prompt) for zsh and a [port](https://github.com/magicmonty/bash-git-prompt) to bash. There are a lot of different canned prompts like these, but I liked the brevity (I do not like my prompt to be 2+ lines long) and the easy customization.

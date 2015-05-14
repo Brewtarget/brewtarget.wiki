@@ -49,4 +49,4 @@ You **will** need Qt Designer for editing the .ui files that describe each GUI e
 
 ## Next...
 
-[Using git](https://gitorious.org/brewtarget/pages/Collaboration)
+[Using git](https://github.com/Brewtarget/brewtarget/wiki/Collaborating)

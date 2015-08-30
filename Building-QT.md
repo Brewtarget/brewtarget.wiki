@@ -5,12 +5,21 @@ In order to build **Brewtarget**, you need to have a version of QT's application
 You will need a build toolchain to build **QT** and eventually **Brewtarget**. The two usual choices are **MinGW** and **Visual Studio**.
 
 # Toolchain
-
-### MinGW
+**MinGW**<br />
 If you want to use the MinGW tool chain, I strongly suggest using the MinGW automated [installer](http://www.mingw.org/wiki/Getting_Started) to get started. It seems to be the best way to get things working.
 
-### Visual Studio
+**Visual Studio**<br />
 You will need the MSVS command prompt that should be in ```Programs\MSVS\Tools```
+
+## Getting the code
+Download the SDK from Qt's [downloads page](http://qt-project.org/downloads). It usually installs to `C:\Qt\<version>`, so that's how we refer to it below.
+
+Add
+```
+    C:\Qt\<version>\bin
+    C:\Qt\<version>\qt\bin
+```
+to the environment variables.
 
 ## Configure
 

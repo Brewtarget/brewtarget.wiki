@@ -11,6 +11,19 @@ The build generator used in this project is CMake. It comes in two version: a GU
 This may only be required when using MinGW, but download [SQLite3 CLI](http://www.sqlite.org/2013/sqlite-shell-win32-x86-3071700.zip) and unzip the file somewhere in your path. I put it in the MinGW /bin directory.
 ## Configure
 ### CMake
+**GUI**<br />
 Run it, and point it to the directory where the brewtarget source code is located, and also give it a blank directory to put the generated files in. Press the configure button. If cmake does not find Qt, you'll have to manually tell it where Qt is located. Press the generate button to generate the project files.
+**CLI**<br />
+* Create a build directory
+```
+cmake
+  -G "MinGW Makefiles"
+  -DDO_RELEASE_BUILD={ON or OFF depending on your choice. OFF = default}
+  -DCMAKE_PREFIX_PATH={Path to QT's build of your toolchain and target. ex: D:/Programs/qt/5.4/mingw491_32}
+  {path to brewtarget repository}
+```
+
+### SQLite CLI
+This may only be required when using MinGW, but download [SQLite3 CLI](http://www.sqlite.org/2013/sqlite-shell-win32-x86-3071700.zip) and unzip the file somewhere in your path. I put it in the MinGW /bin directory.
 ## Build
 Open the project files and run the targets. The `package` target will generate a .exe NSIS installer.

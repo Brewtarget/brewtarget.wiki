@@ -1,3 +1,9 @@
+# Introduction
+  **Brewtarget** is built on top of many technologies. It is programmed in C++, uses [QT application framework](http://www.qt.io/) for building graphical interfaces, uses [SQLite](https://www.sqlite.org/) as its embeded DBMS. It also uses [CMake](http://www.cmake.org/) to generate cross-platform build targets.
+
+## Building with QT
+  In order to build an application using QT, you must use a version of QT which has been built specifically for your target platform. There are two ways you can do this, either to *download the right version* from QT's website, or to *build the platform yourself*.
+
 # Compile the Qt SDK
 
 ## Installing MinGW

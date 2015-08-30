@@ -12,8 +12,8 @@ This may only be required when using MinGW, but download [SQLite3 CLI](http://ww
 ## Configure
 ### CMake
 **GUI**<br />
-Run it, and point it to the directory where the brewtarget source code is located, and also give it a blank directory to put the generated files in. Press the configure button. If cmake does not find Qt, you'll have to manually tell it where Qt is located. Press the generate button to generate the project files.
-**CLI**<br />
+Run it, and point it to the directory where the brewtarget source code is located, and also give it a blank directory to put the generated files in. Press the configure button. If cmake does not find Qt, you'll have to manually tell it where Qt is located. Press the generate button to generate the project files.<br />
+**CLI**
 * Create a build directory
 ```
 cmake

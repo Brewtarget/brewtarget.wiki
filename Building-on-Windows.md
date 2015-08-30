@@ -6,7 +6,7 @@
 ### QT
 In order to build an application using QT, you must use a version of QT which has been built specifically for your target platform. There are two ways you can do this, either to [download the right version](http://www.qt.io/download-open-source/) from QT's website, or to [[build the platform yourself|Building QT]].
 ### CMake
-The build generator used in this project is CMake. It comes in two version: a GUI and a CLI. Both are installed by the same installer found here : [CMake installer](http://www.cmake.org/download/). If you use the CLI, make sure it is in your path.
+The build generator used in this project is CMake. It comes in two version: a GUI and a CLI. Both are installed by the same installer found here : [CMake installer](http://www.cmake.org/download/). If you use the CLI, make sure it is in your path : ```cmake --version```.
 ### SQLite CLI
 This may only be required when using MinGW, but download [SQLite3 CLI](http://www.sqlite.org/2013/sqlite-shell-win32-x86-3071700.zip) and unzip the file somewhere in your path. I put it in the MinGW /bin directory.
 ## Configure

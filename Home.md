@@ -15,3 +15,4 @@
 
 - [Editing the Database](https://github.com/Brewtarget/brewtarget/wiki/Editing-the-Database)
 - [Folders implementation](https://github.com/Brewtarget/brewtarget/wiki/Folders-Implementation)
+- [[Initialization and Startup]]

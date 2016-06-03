@@ -12,7 +12,7 @@ First, please `cd` to your local brewtarget git repository and run
 
 This script sets up the brewtarget git repository to conform with our policies about the code within.
 
-Next, set up a really useful alias for viewing your repository by placing the following in `~/.gitconfig`.
+Next, set up a really useful alias for viewing your repository by placing the following in `~/.git/config`.
 
     [alias]
        lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative

@@ -12,16 +12,16 @@ First, please `cd` to your local brewtarget git repository and run
 
 This script sets up the brewtarget git repository to conform with our policies about the code within.
 
-Next, set up a really useful alias for viewing your repository by placing the following in `~/.git/config`.
+Next, set up a really useful alias for viewing your repository by placing the following in `.git/config`.
 
     [alias]
        lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
 Then, `git lg` will display a nicely-formatted graph of your local repository.
 
-If I don't have a personal clone of the brewtarget repository, I'd [make it](https://gitorious.org/brewtarget). Let's say it's at `git@gitorious.org:~me/brewtarget/my-brewtarget.git`. To get a working copy on my machine:
+If I don't have a personal fork of the brewtarget repository, I'd [make it](https://github.com/brewtarget/brewtarget). Let's say it's at `github.com/me/brewtarget.git`. To get a working copy on my machine:
 
-    git clone git@gitorious.org:~me/brewtarget/my-brewtarget.git ~/brewtarget
-    git remote add upstream git://gitorious.org/brewtarget/brewtarget.git
+    git clone github.com/me/brewtarget.git ~/brewtarget
+    git remote add upstream github.com/brewtarget/brewtarget.git
 
 will copy the repository to my local folder `~/brewtarget` and start me out in the `develop` branch. Never make changes to this branch since it is "owned" by the upstream brewtarget repository. The second command adds the alias `upstream` which points to the brewtarget repository.
 
@@ -41,7 +41,7 @@ and then modify files until I get tired of working on this feature. At that poin
     git commit -a -m 'Some message talking about what I just did.'
     git push origin feature1
 
-The first command makes a commit object in the local repository and saves the work. The second uploads those changes back to the `origin` , which is an alias for the place you cloned from (`git@gitorious.org:~me/brewtarget/my-brewtarget.git ~/brewtarget`).  Now, you are free to continue working on `feature2`:
+The first command makes a commit object in the local repository and saves the work. The second uploads those changes back to the `origin` , which is an alias for the place you cloned from (`github.com/me/brewtarget.git ~/brewtarget`).  Now, you are free to continue working on `feature2`:
 
     git checkout feature2
 

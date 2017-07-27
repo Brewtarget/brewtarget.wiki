@@ -11,6 +11,7 @@ To develop on brewtarget, you will need to install [cmake](http://www.cmake.org)
 * libqt5webkit5-dev
 * libqt5sql5-sqlite
 * libqt5svg5
+* libqt5svg5-dev
 * libqt5multimedia5-plugins
 
 You will also need a compiler for which cmake can generate project files or makefiles, such as g++ or clang++.

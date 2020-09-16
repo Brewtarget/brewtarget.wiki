@@ -5,62 +5,95 @@ Users have to get the binaries somehow. We make binary packages for redhat and d
 ## Overview
 
 1. Create source packages
-1. Create 32/64-bit redhat and debian packages
-1. Upload to Launchpad Brewtarget release page
+1. Create 64-bit redhat and debian packages
+1. Create 32-bit windows NSIS installer
+1. Upload to github Brewtarget release page
 1. Create special source packages for Ubuntu PPA
 1. Upload those to "brewtarget-releases" Ubuntu PPA
 
-For the purposes of this tutorial, I will assume that the brewtarget git repository is in `~/brewtarget` and that we are building the `2.1.0` version. Further, I assume we have the debian and redhat packaging repositories cloned to `~/debian-packaging` and `~/redhat-packaging`.
+For the purposes of this tutorial, I will assume that the brewtarget git repository is in `~/brewtarget` and that we are building the `2.4.0` version. Further, I assume we have the debian and redhat packaging repositories cloned to `~/debian-packaging` and `~/redhat-packaging`.
 
 You will also need `gpg` to be set up with a set of keys to do signing. My public key has a fingerprint that ends with `414D03F7`. Whatever yours is, replace `${GPG_KEY}` with that value when you see it in this document.
 
-First, we need to checkout the correct version of brewtarget and its packaging
+First, we need to checkout the correct version of brewtarget and its packaging. You should do this from the original repo, not your clone.
 
+```bash
     $ cd ~/brewtarget
-    $ git checkout v2.1.0
+    $ git checkout stable/2.4.0
     $ cd ~/debian-packaging
-    $ git checkout v2.1.0
+    $ git checkout stable/2.4.0
     $ cd ~/redhat-packaging
-    $ git checkout v2.1.0
-
-## Source Package
-
-The source tarball is required not only to make all the binary packages and to release to developers who want the source. To make the source tarball,
-
-    $ cd ~/brewtarget
-    $ git archive --format=tar --prefix=brewtarget-2.1.0/ v2.1.0 | xz > ~/brewtarget_2.1.0.orig.tar.xz
-
-Now, extract the source tarball to get `~/brewtarget-2.1.0/`
-
-    $ tar -xJf ~/brewtarget_2.1.0.orig.tar.xz
+    $ git checkout stable/2.4.0
+```
 
 ## Debian Binaries
+Start here, because we can cheat a little and save ourselves some work.
 
-Put the debian packaging inside the working source directory, and build!
+Make sure the files in ~/debian-packaging/debian are properly updated. Make sure that you have removed any build artifacts from ~/brewtarget. 
 
-    $ cd ~/
-    $ cp -r ~/debian-packaging/debian brewtarget-2.1.0/
-    $ cd brewtarget-2.1.0/
-    $ dpkg-buildpackage -k${GPG_KEY}
+```bash
+  $ cd ~/debian-packaging
+  $ ./createorig.sh ~/brewtarget
+  $ cd brewtarget-2.4.0
+  $ dpkg-buildpackage -us -uc
+  $ cd ..
+  $ lintian --pedantic *.changes --profile debian | less
+  P: brewtarget source: uses-debhelper-compat-file
+```
+If you are really on Debian, you won't need the `--profile debian` switch. I use Ubuntu for brewtarget work, so I had to. I found no way to get rid of the warning from lintian, and the dpkg-buildpackage will die if the file isn't there.
 
-Now, you should have `~/brewtarget_2.1.0-1.debian.tar.xz`, `~/brewtarget_2.1.0-1_amd64.deb`, `~/brewtarget_2.1.0-1_amd64.changes`, and `~/brewtarget_2.1.0-1.dsc`. You can take the `.orig.tar.xz` and `.debian.tar.xz` to a 32-bit Debian VM and compile to get an `_i386.deb` package.
+This will create a bunch of files. We are interested in:
+
+    * brewtarget_2.4.0-1.debian.tar.xz, 
+    * brewtarget_2.4.0-1_amd64.deb, 
+    * brewtarget_2.4.0-1_amd64.changes, 
+    * brewtarget_2.4.0-1.dsc, and
+    * brewtarget_2.4.0.orig.tar.xz
+
+We can use that last file as input to the Redhat build process, so copy that from your ubuntu system to your redhat/centos/opensuse system.
 
 ## Redhat Binaries
 
-Put the source tarball where rpmbuild expects
+Put the source tarball where rpmbuild expects and build
 
-    $ cp ~/brewtarget-2.1.0.orig.tar.xz ~/rpmbuild/SOURCES/
+```bash
 
-Build it. On 32-bit machines,
-
-    $ rpmbuild --target=i686 -ba ~/redhat-packaging/brewtarget.spec
-
-On 64-bit machines,
-
+    $ cp ~/brewtarget_2.4.0.orig.tar.xz ~/rpmbuild/SOURCES/
     $ rpmbuild -ba ~/redhat-packaging/brewtarget.spec
+```
 
-The output will be in `~/rpmbuild/RPMS/i686/brewtarget*.rpm` on 32-bit machines and `~/rpmbuild/RPMS/x86_64/brewtarget*.rpm` on 64-bit machines. The source RPM will be in `~/rpmbuild/SRPMS/brewtarget*.rpm`.
+The RPMs we need will be:
 
+    * ~/rpmbuild/RPMS/x86_64/brewtarget-2.4.0-1.x86_64.rpm, and
+    * ~/rpmbuild/SRPMS/brewtarget-2.4.0-1.src.rpm.
+
+## Windows build
+This is the hard one. I am not going to explain how to set up a full Windows build system here, because I am not honestly certain I know how I did it. I do find I need an odd combination of powershell and qt-creator to make this work -- qt creator to generate the cmake files and build directory, and powershell to run the make.
+
+You will need to get the most recent version of NSIS (Null Soft Installer System), which is what we use for this. You have to make certain makensis.exe can be found in your path. You will also need to install the Locate plugin. At the time of the 2.4.0 release, I found I had to manually copy the Locate.dll into NSIS\plugins\x86-ansi directory.
+
+Once you have all that, open a PowerShell and run this:
+
+```bat
+  $ G:
+  $ cd distbuild/brewtarget/build
+  $ \QT\Tools\mingw810_32\bin\mingw32-make.exe package
+  ...
+  ...
+  Run CPack packaging tool...
+  CPack: Create package using NSIS
+  CPack Warning: CPACK_SET_DESTDIR is set to ON but it is usually a bad idea to do that with 'NSIS' generator. Use at your own risk.
+  CPack: Install projects
+  CPack: - Run preinstall target for: brewtarget
+  CPack: - Install project: brewtarget []
+  CPack: Create package
+  CPack: - package: G:/distbuild/brewtarget/build/brewtarget_2.4.0_AMD64.exe generated.
+```
+
+The executable you need is mentioned at the end
+
+# This all needs fixed, but I am not there yet. We don't use launchpad and I don't know if need the gpg stuff yet.
+  
 ## Launchpad Upload
 
 For each file to upload, sign it with

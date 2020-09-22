@@ -70,7 +70,10 @@ The RPMs we need will be:
 ## Windows build
 This is the hard one. I am not going to explain how to set up a full Windows build system here, because I am not honestly certain I know how I did it. I do find I need an odd combination of powershell and qt-creator to make this work -- qt creator to generate the cmake files and build directory, and powershell to run the make.
 
-You will need to get the most recent version of NSIS (Null Soft Installer System), which is what we use for this. You have to make certain makensis.exe can be found in your path. You will also need to install the Locate plugin. At the time of the 2.4.0 release, I found I had to manually copy the Locate.dll into NSIS\plugins\x86-ansi directory.
+    * get the most recent version of NSIS (Null Soft Installer System), which is what we use for this.
+    * make sure makensis.exe can be found in your path. 
+    * install the Locate plugin. At the time of the 2.4.0 release, I found I had to manually copy the Locate.dll into NSIS\plugins\x86-ansi directory.
+    * install the nsilog plugin as well
 
 Once you have all that, open a PowerShell and run this:
 

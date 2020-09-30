@@ -77,10 +77,10 @@ This is the hard one. I am not going to explain how to set up a full Windows bui
 
 Once you have all that, open a PowerShell and run this:
 
-```bat
+```
   $ G:
   $ cd distbuild/brewtarget/build
-  $ \QT\Tools\mingw810_32\bin\mingw32-make.exe package
+  $ /QT/Tools/mingw810_32/bin/mingw32-make.exe package
   ...
   ...
   Run CPack packaging tool...

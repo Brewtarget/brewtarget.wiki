@@ -1,0 +1,3 @@
+Previously, translations of Brewtarget into multiple languages were managed at https://translations.launchpad.net/brewtarget/ and then exported to https://github.com/Brewtarget/brewtarget/tree/develop/translations/lpad and merged into Qt TS files using the procedure described at https://github.com/Brewtarget/brewtarget/blob/develop/translations/README.
+
+TBD whether this is still the approach or whether we now want people to edit files in https://github.com/Brewtarget/brewtarget/tree/develop/translations/lpad directly (which seems a loss of functionality over Launchpad).

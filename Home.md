@@ -1,5 +1,6 @@
 # Brewtarget Wiki
 
+- [Where To Find Things](https://github.com/Brewtarget/brewtarget/wiki/Where-to-Find-Things)
 - [Development - Getting Started](https://github.com/Brewtarget/brewtarget/wiki/Getting-Started)
 - [Collaborating](https://github.com/Brewtarget/brewtarget/wiki/Collaborating)
 - [Style Guide](https://github.com/Brewtarget/brewtarget/wiki/Code-Style-Guidelines)

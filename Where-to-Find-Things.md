@@ -1,0 +1,5 @@
+The [Brewtarget website](http://www.brewtarget.org), and [Help Page](https://groups.google.com/g/brewtarget-help) both have several out-of-date links that can be confusing when you're new to the project.  This page is intended to point you at the current places for things.
+* Bug tracking is via [Github Issues](https://github.com/Brewtarget/brewtarget/issues).  _The [old bug tracker](https://bugs.launchpad.net/brewtarget) is not much referenced any more._
+* The [Source Code Repository](https://github.com/Brewtarget) is on GitHub.  The [old location](http://www.gitorious.org/brewtarget) is no longer reachable.
+* There is a sort of [Project Page](https://github.com/Brewtarget/brewtarget/projects) but TBD if it is currently actively used.  The [old project page](https://launchpad.net/brewtarget) is definitely no longer used.
+* The manuals are available online in [English](https://brewtarget.gitbooks.io/user-manual/content/en/) and [French](https://brewtarget.gitbooks.io/user-manual/content/fr/).  The [old link](https://www.gitbook.com/book/brewtarget/user-manual/details) now just takes you to the GitBook home page.

@@ -1,6 +1,6 @@
 # Getting Started
 
-To develop on brewtarget, you will need to install [cmake](http://www.cmake.org), git, Xerces-C++, Xalan-C++, Doxygen nand the qt development libraries.  On Debian systems like Ubuntu, this is a question of installing the following packages (with sudo apt install or similar):
+To develop on brewtarget, you will need to install [cmake](http://www.cmake.org), git, Xerces-C++, Xalan-C++, Doxygen and the qt development libraries.  On Debian systems like Ubuntu, this is a question of installing the following packages (with sudo apt install or similar):
 
 * cmake (>= 2.8.11)
 * git

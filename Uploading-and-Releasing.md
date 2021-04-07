@@ -4,12 +4,16 @@ Users have to get the binaries somehow. We make binary packages for redhat and d
 
 ## Overview
 
+1. Sanity check that everything builds and main functionality seems to work, per https://github.com/Brewtarget/brewtarget/wiki/Release-Checks
+1. (TBD) Create release branch on GitHub?  (Major vs point release -- eg 2.4 vs 2.4.1?)
 1. Create source packages
 1. Create 64-bit redhat and debian packages
 1. Create 32-bit windows NSIS installer
+1. (TBD) Create some sort of package for Mac?
 1. Upload to github Brewtarget release page
 1. Create special source packages for Ubuntu PPA
 1. Upload those to "brewtarget-releases" Ubuntu PPA
+1. (TBD) Upload releases to GitHub?
 
 For the purposes of this tutorial, I will assume that the brewtarget git repository is in `~/brewtarget` and that we are building the `2.4.0` version. Further, I assume we have the debian and redhat packaging repositories cloned to `~/debian-packaging` and `~/redhat-packaging`.
 

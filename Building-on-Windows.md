@@ -38,4 +38,5 @@ pacman -S mingw-w64-i686-cmake mingw-w64-i686-make mingw-w64-i686-gcc mingw-w64-
 `
 
 Add to environment variable PATH path to MinGW bin in MSYS2, for example: C:\msys64\mingw32\bin;C:\msys64\mingw32\i686-w64-mingw32\bin
+
 So, it's all you need to build project. 

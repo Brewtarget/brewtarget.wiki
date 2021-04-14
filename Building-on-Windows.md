@@ -27,3 +27,15 @@ cmake
 This may only be required when using MinGW, but download [SQLite3 CLI](http://www.sqlite.org/2013/sqlite-shell-win32-x86-3071700.zip) and unzip the file somewhere in your path. I put it in the MinGW /bin directory.
 ## Build
 Open the project files and run the targets. The `package` target will generate a .exe NSIS installer.
+
+# Using MSYS2
+
+There is an option to use a collection of tools and libraries [MSYS2](https://www.msys2.org/). It provides easy setup off all required tools for building Brewtarget in a way close as in Linux systems.
+After installing MSYS2 as in instruction should install some additional components. In MSYS2 terminal copy next:
+
+`
+pacman -S mingw-w64-i686-cmake mingw-w64-i686-make mingw-w64-i686-gcc mingw-w64-i686-qt5 mingw-w64-i686-xalan-c mingw-w64-i686-nsis
+`
+
+Add to environment variable PATH path to MinGW bin in MSYS2, for example: C:\msys64\mingw32\bin;C:\msys64\mingw32\i686-w64-mingw32\bin
+So, it's all you need to build project. 

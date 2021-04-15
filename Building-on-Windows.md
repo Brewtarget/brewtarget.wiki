@@ -11,13 +11,17 @@ The build generator used in this project is CMake. It comes in two version: a GU
 
 #### MinGW Compiler
 Download the MSYS2 Package manager from [https://www.msys2.org/](https://www.msys2.org/)
-Now you can install Xerces-C and Xalan-C packages from MSYS prompt by issuing the following command:
-```$ pacman -S mingw-w64-x86_64-xerces-c mingw-w64-x86_64-xalan-c```
+Now you can install Xerces-C and Xalan-C packages from MSYS prompt by issuing the following command:<br/>
+```
+$ pacman -S mingw-w64-x86_64-xerces-c mingw-w64-x86_64-xalan-c
+```
 Then add your Msys library path, i.e. c:\msys2\mingw64\, to your systems PATH variable or add the path to the CMAKE_PREFIX_PATH below.
 #### Visual Studio / MSVC
 For Visual Studio you need to clone or download and initiate the Repository from Github: [https://github.com/microsoft/vcpkg](https://github.com/microsoft/vcpkg)<br/>
 Install the packages issuing this command:<br/>
-```C:\vcpkg> vcpkg.exe install xerces-c:x64-windows xalan-c:x64-windows```
+```
+C:\vcpkg> vcpkg.exe install xerces-c:x64-windows xalan-c:x64-windows
+```
 Then add the tool chain printed out to you Cmake command below.<br/>
 ### SQLite CLI
 This may only be required when using MinGW, but download [SQLite3 CLI](http://www.sqlite.org/2013/sqlite-shell-win32-x86-3071700.zip) and unzip the file somewhere in your path. I put it in the MinGW /bin directory.

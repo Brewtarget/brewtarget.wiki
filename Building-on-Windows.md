@@ -8,14 +8,8 @@ In order to build an application using QT, you must use a version of QT which ha
 ### CMake
 The build generator used in this project is CMake. It comes in two version: a GUI and a CLI. Both are installed by the same installer found here : [CMake installer](http://www.cmake.org/download/). If you use the CLI, make sure it is in your path : ```cmake --version```.
 ### Xerces-C and Xalan-C
-
-#### MinGW Compiler
-Download the MSYS2 Package manager from [https://www.msys2.org/](https://www.msys2.org/)
-Now you can install Xerces-C and Xalan-C packages from MSYS prompt by issuing the following command:<br/>
-```
-$ pacman -S mingw-w64-x86_64-xerces-c mingw-w64-x86_64-xalan-c
-```
-Then add your Msys library path, i.e. c:\msys2\mingw64\, to your systems PATH variable or add the path to the CMAKE_PREFIX_PATH below.
+#### MSYS / MinGW Compiler
+See further down on this page under MSYS
 #### Visual Studio / MSVC
 For Visual Studio you need to clone or download and initiate the Repository from Github: [https://github.com/microsoft/vcpkg](https://github.com/microsoft/vcpkg)<br/>
 Install the packages issuing this command:<br/>
@@ -51,7 +45,7 @@ There is an option to use a collection of tools and libraries [MSYS2](https://ww
 After installing MSYS2 as in instruction should install some additional components. In MSYS2 terminal copy next:
 
 `
-pacman -S mingw-w64-i686-cmake mingw-w64-i686-make mingw-w64-i686-gcc mingw-w64-i686-qt5 mingw-w64-i686-xalan-c mingw-w64-i686-nsis
+pacman -S mingw-w64-x86_64-cmake mingw-w64-x86_64-make mingw-w64-x86_64-gcc mingw-w64-x86_64-qt5 mingw-w64-x86_64-nsis mingw-w64-x86_64-xerces-c mingw-w64-x86_64-xalan-c
 `
 
 Add to environment variable PATH path to MinGW bin in MSYS2, for example: C:\msys64\mingw32\bin;C:\msys64\mingw32\i686-w64-mingw32\bin

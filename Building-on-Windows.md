@@ -48,6 +48,6 @@ After installing MSYS2 as in instruction should install some additional componen
 pacman -S mingw-w64-x86_64-cmake mingw-w64-x86_64-make mingw-w64-x86_64-gcc mingw-w64-x86_64-qt5 mingw-w64-x86_64-nsis mingw-w64-x86_64-xerces-c mingw-w64-x86_64-xalan-c
 `
 
-Add to environment variable PATH path to MinGW bin in MSYS2, for example: C:\msys64\mingw32\bin;C:\msys64\mingw32\i686-w64-mingw32\bin
+Add to environment variable PATH path to MinGW bin in MSYS2, for example: C:\msys64\mingw64
 
 So, it's all you need to build project. 

@@ -3,3 +3,4 @@ The [Brewtarget website](http://www.brewtarget.org), and [Help Page](https://gro
 * The [Source Code Repository](https://github.com/Brewtarget) is on GitHub.  (The [old location](http://www.gitorious.org/brewtarget) is no longer reachable.)
 * There is a sort of [Project Page](https://github.com/Brewtarget/brewtarget/projects) but TBD if it is currently actively used.  (The [old project page](https://launchpad.net/brewtarget) is definitely no longer used.)
 * The manuals are available online in [English](https://brewtarget.gitbooks.io/user-manual/content/en/) and [French](https://brewtarget.gitbooks.io/user-manual/content/fr/).  (The [old link](https://www.gitbook.com/book/brewtarget/user-manual/details) no longer works and just takes you to the GitBook home page.)
+* #brewtarget on freenode (and libera) if you like IRC. This is intended more for coders, but if I am around I will try to answer any questions I can about brewtarget

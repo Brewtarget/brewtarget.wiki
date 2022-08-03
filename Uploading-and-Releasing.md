@@ -49,7 +49,7 @@ Make sure the files in ~/debian-packaging/debian are properly updated. Make sure
   $ cd brewtarget-2.4.0
   $ dpkg-checkbuilddeps
 ```
-If the last command lists unmet dependencies then you need to fix these before proceeding.
+If the last command lists unmet dependencies then you need to fix these before proceeding.  Most probably this is out-of-date info in /debian-packaging/debian/control
 
 ```bash
   $ dpkg-buildpackage -us -uc

@@ -22,15 +22,19 @@ You will also need `gpg` to be set up with a set of keys to do signing. My publi
 First, we need to checkout the correct version of brewtarget and its packaging. **You should do this from the original repo, not your clone.**
 
 ```bash
-    $ cd ~/brewtarget-release
-    $ git clone https://github.com/Brewtarget/brewtarget.git .
-    $ git checkout stable/2.4.0
-    $ mkdir ../debian-packaging
-    $ cd ../debian-packaging
-    $ git clone https://github.com/Brewtarget/debian-packaging.git .
-    $ mkdir ../redhat-packaging
-    $ cd ../redhat-packaging
-    $ git clone https://github.com/Brewtarget/redhat-packaging.git .
+  $ cd ~/brewtarget-release
+  $ git clone https://github.com/Brewtarget/brewtarget.git .
+  $ git checkout stable/2.4.0
+  $ ./configure
+  $ cd build
+  $ make
+  $ cd ..
+  $ mkdir ../debian-packaging
+  $ cd ../debian-packaging
+  $ git clone https://github.com/Brewtarget/debian-packaging.git .
+  $ mkdir ../redhat-packaging
+  $ cd ../redhat-packaging
+  $ git clone https://github.com/Brewtarget/redhat-packaging.git .
 ```
 
 ## Debian Binaries
@@ -40,9 +44,6 @@ Make sure the files in ~/debian-packaging/debian are properly updated. Make sure
 
 ```bash
   $ cd ~/brewtarget-release
-  $ ./configure
-  $ cd build
-  $ make
   $ cd ../debian-packaging
   $ ./createorig.sh ~/brewtarget
   $ cd brewtarget-2.4.0

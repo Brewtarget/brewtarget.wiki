@@ -23,11 +23,11 @@ First, we need to checkout the correct version of brewtarget and its packaging. 
 
 ```bash
     $ cd ~/brewtarget
-    $ git checkout stable/2.4.0
+    $ git checkout upstream/stable/2.4.0
     $ cd ~/debian-packaging
-    $ git checkout stable/2.4.0
+    $ git checkout upstream/stable/2.4.0
     $ cd ~/redhat-packaging
-    $ git checkout stable/2.4.0
+    $ git checkout upstream/stable/2.4.0
 ```
 
 ## Debian Binaries

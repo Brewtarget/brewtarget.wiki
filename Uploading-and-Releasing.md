@@ -43,7 +43,7 @@ Make sure the files in ~/debian-packaging/debian are properly updated. Make sure
   $ ./configure
   $ cd build
   $ make
-  $ cd ~/debian-packaging
+  $ cd ../debian-packaging
   $ ./createorig.sh ~/brewtarget
   $ cd brewtarget-2.4.0
   $ dpkg-buildpackage -us -uc

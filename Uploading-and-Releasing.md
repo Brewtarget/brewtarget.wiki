@@ -47,6 +47,11 @@ Make sure the files in ~/debian-packaging/debian are properly updated. Make sure
   $ cd ../debian-packaging
   $ ./createorig.sh ../brewtarget-release
   $ cd brewtarget-2.4.0
+  $ dpkg-checkbuilddeps
+```
+If the last command lists unmet dependencies then you need to fix these before proceeding.
+
+```bash
   $ dpkg-buildpackage -us -uc
   $ cd ..
   $ lintian --pedantic *.changes --profile debian | less

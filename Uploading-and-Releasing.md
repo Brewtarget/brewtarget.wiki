@@ -15,18 +15,23 @@ Users have to get the binaries somehow. We make binary packages for redhat and d
 1. Upload those to "brewtarget-releases" Ubuntu PPA
 1. (TBD) Upload releases to GitHub?
 
-For the purposes of this tutorial, I will assume that the brewtarget git repository is in `~/brewtarget` and that we are building the `2.4.0` version. Further, I assume we have the debian and redhat packaging repositories cloned to `~/debian-packaging` and `~/redhat-packaging`.
+For the purposes of this tutorial, I will assume that the brewtarget git repository is going to be in `~/brewtarget-release` and that we are building the `2.4.0` version. Further, I assume we have the debian and redhat packaging repositories cloned to `~/debian-packaging` and `~/redhat-packaging`.
 
 You will also need `gpg` to be set up with a set of keys to do signing. My public key has a fingerprint that ends with `414D03F7`. Whatever yours is, replace `${GPG_KEY}` with that value when you see it in this document.
 
-First, we need to checkout the correct version of brewtarget and its packaging. You should do this from the original repo, not your clone.
+First, we need to checkout the correct version of brewtarget and its packaging. **You should do this from the original repo, not your clone.**
 
 ```bash
-    $ cd ~/brewtarget
+    $ cd ~/brewtarget-release
+    $ git clone https://github.com/Brewtarget/brewtarget.git .
+    $ git checkout stable/2.4.0
+    $ mkdir ../debian-packaging
+    $ cd ../debian-packaging
+    $ git clone https://github.com/Brewtarget/debian-packaging.git .
     $ git checkout upstream/stable/2.4.0
-    $ cd ~/debian-packaging
-    $ git checkout upstream/stable/2.4.0
-    $ cd ~/redhat-packaging
+    $ mkdir ../redhat-packaging
+    $ cd ../redhat-packaging
+    $ git clone https://github.com/Brewtarget/redhat-packaging.git .
     $ git checkout upstream/stable/2.4.0
 ```
 

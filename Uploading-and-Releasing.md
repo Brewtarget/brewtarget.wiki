@@ -28,11 +28,9 @@ First, we need to checkout the correct version of brewtarget and its packaging. 
     $ mkdir ../debian-packaging
     $ cd ../debian-packaging
     $ git clone https://github.com/Brewtarget/debian-packaging.git .
-    $ git checkout upstream/stable/2.4.0
     $ mkdir ../redhat-packaging
     $ cd ../redhat-packaging
     $ git clone https://github.com/Brewtarget/redhat-packaging.git .
-    $ git checkout upstream/stable/2.4.0
 ```
 
 ## Debian Binaries
@@ -41,6 +39,10 @@ Start here, because we can cheat a little and save ourselves some work.
 Make sure the files in ~/debian-packaging/debian are properly updated. Make sure that you have removed any build artifacts from ~/brewtarget. 
 
 ```bash
+  $ cd ~/brewtarget-release
+  $ ./configure
+  $ cd build
+  $ make
   $ cd ~/debian-packaging
   $ ./createorig.sh ~/brewtarget
   $ cd brewtarget-2.4.0

@@ -52,7 +52,7 @@ Make sure the files in ~/debian-packaging/debian are properly updated. Make sure
   $ lintian --pedantic *.changes --profile debian | less
   P: brewtarget source: uses-debhelper-compat-file
 ```
-If you are really on Debian, you won't need the `--profile debian` switch. I use Ubuntu for brewtarget work, so I had to. I found no way to get rid of the warning from lintian, and the dpkg-buildpackage will die if the file isn't there.
+(The -us and -uc options on dpkg-buildpackage mean "Do not sign the source package" and "Do not sign the .buildinfo and .changes files".)  If you are really on Debian, you won't need the `--profile debian` switch. I use Ubuntu for brewtarget work, so I had to. I found no way to get rid of the warning from lintian, and the dpkg-buildpackage will die if the file isn't there.
 
 This will create a bunch of files. We are interested in:
 

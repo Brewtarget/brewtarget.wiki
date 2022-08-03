@@ -45,7 +45,7 @@ Make sure the files in ~/debian-packaging/debian are properly updated. Make sure
 ```bash
   $ cd ~/brewtarget-release
   $ cd ../debian-packaging
-  $ ./createorig.sh ~/brewtarget
+  $ ./createorig.sh ../brewtarget-release
   $ cd brewtarget-2.4.0
   $ dpkg-buildpackage -us -uc
   $ cd ..

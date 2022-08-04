@@ -27,7 +27,7 @@ First, we need to checkout the correct version of brewtarget and its packaging. 
   $ git checkout stable/2.4.0
   $ ./configure
   $ cd build
-  $ make
+  $ make clean
   $ cd ..
   $ mkdir ../debian-packaging
   $ cd ../debian-packaging
@@ -49,7 +49,7 @@ Make sure the files in ~/debian-packaging/debian are properly updated. Make sure
   $ cd brewtarget-2.4.0
   $ dpkg-checkbuilddeps
 ```
-If the last command lists unmet dependencies then you need to fix these before proceeding.  Most probably this is out-of-date info in /debian-packaging/debian/control
+If the last command lists unmet dependencies then you need to fix these before proceeding.  Most probably this is out-of-date info in /debian-packaging/debian/control.  Now we build the Debian package, as part of which all the source code gets compiled.
 
 ```bash
   $ dpkg-buildpackage -us -uc

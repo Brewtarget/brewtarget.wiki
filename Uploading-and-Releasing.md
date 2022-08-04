@@ -19,7 +19,7 @@ For the purposes of this tutorial, I will assume that the brewtarget git reposit
 
 You will also need `gpg` to be set up with a set of keys to do signing. My public key has a fingerprint that ends with `414D03F7`. Whatever yours is, replace `${GPG_KEY}` with that value when you see it in this document.
 
-First, we need to checkout the correct version of brewtarget and its packaging. **You should do this from the original repo, not your clone.**
+First, we need to checkout the correct version of brewtarget and its packaging. **You should do this from the original repo, not your clone.**  Some of the commands below will obviously only be needed the first time you build a release.  But note in particular that we want to ensure the files in ~/debian-packaging/debian are up-to-date, and that there is no build output in ~/brewtarget-release.  (The packaging process involves running the build from scratch with "release" compile flags which are a bit different than the ones typically used during development.)
 
 ```bash
   $ cd ~/brewtarget-release
@@ -39,8 +39,6 @@ First, we need to checkout the correct version of brewtarget and its packaging. 
 
 ## Debian Binaries
 Start here, because we can cheat a little and save ourselves some work.
-
-Make sure the files in ~/debian-packaging/debian are properly updated. Make sure that you have removed any build artifacts from ~/brewtarget. 
 
 ```bash
   $ cd ~/brewtarget-release

@@ -55,9 +55,11 @@ If the last command lists unmet dependencies then you need to fix these before p
   $ lintian --pedantic *.changes --profile debian
   P: brewtarget source: uses-debhelper-compat-file
 ```
-The `lintian` command checks the package we just built for "common inconsistencies and errors".  If you are really on Debian, you won't need the `--profile debian` switch. I use Ubuntu for brewtarget work, so I had to. I found no way to get rid of the warning from lintian, and the dpkg-buildpackage will die if the file isn't there.
+The `lintian` command checks the package we just built for "common inconsistencies and errors".  (See https://lintian.debian.org/manual/index.html for more info.)  If you are really on Debian, you won't need the `--profile debian` switch. I use Ubuntu for brewtarget work, so I had to. I found no way to get rid of the warning from lintian, and the dpkg-buildpackage will die if the file isn't there.
 
-This will create a bunch of files. We are interested in:
+Check the output of `lintian`.  If there are errors (lines beginning `E: `) or warnings (lines beginning `W: `), you'll want to fix these and rebuild the package.  Ideally we should also have as few pedantic warnings (lines beginning `P: `) as possible.
+
+Once dpkg-buildpackage and lintian run clean, we should have a bunch of files. We are interested in:
 
     * brewtarget_2.4.0-1.debian.tar.xz, 
     * brewtarget_2.4.0-1_amd64.deb, 

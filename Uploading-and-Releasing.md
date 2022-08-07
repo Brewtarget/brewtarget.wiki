@@ -47,15 +47,15 @@ Start here, because we can cheat a little and save ourselves some work.
   $ cd brewtarget-2.4.0
   $ dpkg-checkbuilddeps
 ```
-If the last command lists unmet dependencies then you need to fix these before proceeding.  Most probably this is out-of-date info in /debian-packaging/debian/control.  Now we build the Debian package, as part of which all our source code gets compiled.
+If the last command lists unmet dependencies then you need to fix these before proceeding.  Most probably this is out-of-date info in /debian-packaging/debian/control.  Now we run `dpkg-buildpackage` to build the Debian package, as part of which all our source code gets compiled. (The -us and -uc options on  mean "Do not sign the source package" and "Do not sign the .buildinfo and .changes files".)
 
 ```bash
   $ dpkg-buildpackage -us -uc
   $ cd ..
-  $ lintian --pedantic *.changes --profile debian | less
+  $ lintian --pedantic *.changes --profile debian
   P: brewtarget source: uses-debhelper-compat-file
 ```
-(The -us and -uc options on dpkg-buildpackage mean "Do not sign the source package" and "Do not sign the .buildinfo and .changes files".)  If you are really on Debian, you won't need the `--profile debian` switch. I use Ubuntu for brewtarget work, so I had to. I found no way to get rid of the warning from lintian, and the dpkg-buildpackage will die if the file isn't there.
+The `lintian` command checks the package we just built for "common inconsistencies and errors".  If you are really on Debian, you won't need the `--profile debian` switch. I use Ubuntu for brewtarget work, so I had to. I found no way to get rid of the warning from lintian, and the dpkg-buildpackage will die if the file isn't there.
 
 This will create a bunch of files. We are interested in:
 

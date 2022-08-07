@@ -43,11 +43,11 @@ Start here, because we can cheat a little and save ourselves some work.
 ```bash
   $ cd ~/brewtarget-release
   $ cd ../debian-packaging
-  $ ./createorig.sh ../brewtarget-release
+  $ ./createorig.sh ../brewtarget-release 2.4.0
   $ cd brewtarget-2.4.0
   $ dpkg-checkbuilddeps
 ```
-If the last command lists unmet dependencies then you need to fix these before proceeding.  Most probably this is out-of-date info in /debian-packaging/debian/control.  Now we build the Debian package, as part of which all the source code gets compiled.
+If the last command lists unmet dependencies then you need to fix these before proceeding.  Most probably this is out-of-date info in /debian-packaging/debian/control.  Now we build the Debian package, as part of which all our source code gets compiled.
 
 ```bash
   $ dpkg-buildpackage -us -uc

@@ -43,6 +43,7 @@ Start here, because we can cheat a little and save ourselves some work.
 As explained at https://www.debian.org/doc/manuals/debmake-doc/ch05.en.html and https://wiki.debian.org/Packaging/SourcePackage, Debian packages come in two forms:
 * **source package** is (at minimum) a *.dsc description file and a *.tar.gz tarball file (containing all the source and build scripts etc necessary to build the application) 
 * **binary package** is a single *.deb special archive file which holds a set of installable binary data with its associated information
+
 We currently build both, though most end users are just going to need the binary package.
 
 ```bash

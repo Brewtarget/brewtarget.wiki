@@ -1,6 +1,8 @@
 # Uploading and Releasing
 
-Users have to get the binaries somehow. We make binary packages for redhat and debian systems, and post them to Launchpad. This document explains how to do the building and uploading.
+Users have to get the binaries somehow. We make binary packages for redhat and debian systems, and post them to Launchpad.  This document explains how to do the building and uploading.
+
+_Note that, as of the 2.4.0 release, we have retired the debian-packaging and redhat-packaging repositories (which were previously used to do somewhat manual creation of .deb and .rpm packages for Linux).  Instead we now build Linux packages from the main repository via CMake/CPack, which should be somewhat less work to maintain._
 
 ## Overview
 

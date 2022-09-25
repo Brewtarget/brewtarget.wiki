@@ -1,28 +1,41 @@
-# Getting Started
+These notes are written on the assumption that you're developing on Linux.  Developing on Windows or Mac should be pretty similar, but a few of the details might differ slightly.  See [Building on Windows](https://github.com/Brewtarget/brewtarget/wiki/Building-on-Windows) for one way to get set up on Windows.
 
-To develop on brewtarget, you will need to install [cmake](http://www.cmake.org), git, Xerces-C++, Xalan-C++, Doxygen and the qt development libraries.  On Debian systems like Ubuntu, this is a question of installing the following packages (with sudo apt install or similar):
+## Prerequisites
+To build Brewken, you will need a mainstream C++ compiler (in particular for which cmake can generate project files or makefiles) such as g++ or clang++. You will also need the following (see below on how to install):
+* [CMake](https://cmake.org/) version 3.16 or newer
+* [Git](https://git-scm.com/)
+* [Boost](https://www.boost.org/) version 1.75 or newer
+* [Xerces-C++](https://xerces.apache.org/xerces-c/)
+* [Xalan-C++](https://xml.apache.org/xalan-c/)
+* [Doxygen](https://www.doxygen.nl/) to build the HTML documentation from special comments in the source code
+* [Qt](https://www.qt.io/develop) development libraries (version 5.9.5 or newer).
 
-* cmake (>= 2.8.11)
-* git
-* libxerces-c-dev
-* libxerces-c-doc
-* libxalan-c-dev
-* libxalan-c-doc
-* libboost-all-dev
-* doxygen
-* qt5-default
-* qtbase5-dev
-* qttools5-dev
-* qttools5-dev-tools
-* qtmultimedia5-dev
-* libqt5webkit5-dev
-* libqt5sql5-sqlite
-* libqt5sql5-psql
-* libqt5svg5
-* libqt5svg5-dev
-* libqt5multimedia5-plugins
+On Debian systems like Ubuntu, you can install all the above (except Boost -- see below) by installing the following packages (with `sudo apt install` or similar):
 
-You will also need a compiler for which cmake can generate project files or makefiles, such as g++ or clang++.
+* `cmake`
+* `doxygen`
+* `git`
+* `libqt5multimedia5-plugins`
+* `libqt5sql5-psql`
+* `libqt5sql5-sqlite`
+* `libqt5svg5`
+* `libqt5svg5-dev`
+* `libxalan-c-dev`
+* `libxalan-c-doc`
+* `libxerces-c-dev`
+* `libxerces-c-doc`
+* `qtbase5-dev`
+* `qtmultimedia5-dev`
+* `qttools5-dev`
+* `qttools5-dev-tools`
+
+If you want to build the install packages (rather than just install locally with `make install`), you'll also need:
+* `debhelper` to build .deb packages for Debian/Ubuntu
+* `lintian` to validate .deb packages
+* `rpm` to build RPMs
+* `rpmlint` to validate RPMs
+
+(The following are no longer needed, though you may see reference to them in old comments: ~qt5-default~, ~libqt5webkit5-dev~)
 
 After using git to clone your brewtarget repository into `~/brewtarget/`,
 
@@ -32,8 +45,24 @@ After using git to clone your brewtarget repository into `~/brewtarget/`,
     $ cmake ../brewtarget
     $ make
 
+We ideally need a recent version of **Boost**, ie Boost 1.75 or newer.  (This will definitely be the case when we add support for BeerJSON.)  For **Windows** and **Mac** this is fine if you are installing from [MSYS2](https://packages.msys2.org/package/mingw-w64-x86_64-boost) or [Homebrew](https://formulae.brew.sh/formula/boost) respectively.  Unfortunately, as of late-2021, many **Linux** distros provide only older versions of Boost (eg, Ubuntu 20.04.3 LTS offers Boost 1.71, as can be seen by running `dpkg -s libboost-dev | grep 'Version'`).
+
+To install the latest version of Boost from source, first uninstall any old version installed via your distro (eg, on Ubuntu, this means `sudo apt remove libboost-all-dev`), then follow the instructions at [boost.org](https://www.boost.org/more/getting_started/index.html).  Eg, for Boost 1.77 on Linux, this means the following (assuming you want headers in /usr/include and libraries in /usr/lib):
+
+    $ cd ~
+    $ mkdir boost-tmp
+    $ cd boost-tmp
+    $ wget https://boostorg.jfrog.io/artifactory/main/release/1.77.0/source/boost_1_77_0.tar.bz2
+    $ tar --bzip2 -xf boost_1_77_0.tar.bz2
+    $ cd boost_1_77_0
+    $ ./bootstrap.sh --prefix=/usr
+    $ sudo ./b2 install
+    $ cd ../..
+    $ rm -rf boost-tmp
+
 ## Mac
 
+**_These instructions for Mac are a bit out of date..._**
 On mac, you need to install [Xcode](https://developer.apple.com/xcode/), [cmake](http://www.cmake.org), [git](http://git-scm.com/download/mac), sqlite3 (should already be installed), and Qt 4.8 (both the [standard libraries](http://download.qt-project.org/official_releases/qt/4.8/4.8.5/qt-mac-opensource-4.8.5.dmg) and [debug libraries](http://download.qt-project.org/official_releases/qt/4.8/4.8.5/qt-mac-opensource-4.8.5-debug-libs.dmg) ). Xcode 4.2.1 seems to work for OSX 10.7.2.
 
 Download and install all of these packages except Qt. Follow the instructions below when installing Qt.

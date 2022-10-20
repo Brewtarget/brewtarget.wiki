@@ -1,3 +1,6 @@
-Previously, translations of Brewtarget into multiple languages were managed at https://translations.launchpad.net/brewtarget/ and then exported to https://github.com/Brewtarget/brewtarget/tree/develop/translations/lpad and merged into Qt TS files using the procedure described at https://github.com/Brewtarget/brewtarget/blob/develop/translations/README.
 
-TBD whether this is still the approach or whether we now want people to edit files in https://github.com/Brewtarget/brewtarget/tree/develop/translations/lpad directly (which seems a loss of functionality over Launchpad).
+
+## History
+Before it moved to GitHub, Brewtarget source code and project management used to be done on [Launchpad](https://en.wikipedia.org/wiki/Launchpad_(website)).  The [Launchpad Translations](https://translations.launchpad.net/brewtarget/) tools were used for collaborating on translations.  However, this meant jumping through some hoops because Launchpad Translations uses GNU `gettext` Portable Object (`.po`) files, but the code needs Qt Translation Source (`.ts`) files (because we use Qt's native translation management facilities rather than the [GNU translation tools & libraries](https://www.gnu.org/software/gettext/manual/html_node/index.html).  So you needed to do transcoding back and forth using the procedure described at https://github.com/Brewtarget/brewtarget/blob/develop/translations/README.
+
+After moving to GitHub, it made less sense to retain the `.po` files and more sense to work directly on the `.ts` files with the [Qt Linguist](https://doc.qt.io/qt-6/qtlinguist-index.html) tool.

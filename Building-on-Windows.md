@@ -45,9 +45,13 @@ There is an option to use a collection of tools and libraries [MSYS2](https://ww
 After installing MSYS2 as in instruction should install some additional components. In MSYS2 terminal copy next:
 
 `
-pacman -S mingw-w64-x86_64-cmake mingw-w64-x86_64-make mingw-w64-x86_64-gcc mingw-w64-x86_64-qt5 mingw-w64-x86_64-nsis mingw-w64-x86_64-xerces-c mingw-w64-x86_64-xalan-c
+pacman -S mingw-w64-x86_64-cmake mingw-w64-x86_64-make mingw-w64-x86_64-gcc mingw-w64-x86_64-qt5 mingw-w64-x86_64-nsis mingw-w64-x86_64-xerces-c mingw-w64-x86_64-xalan-c mingw-w64-x86_64-boost mingw-w64-x86_64-doxygen mingw-w64-x86_64-libbacktrace
 `
 
 Add to environment variable PATH path to MinGW bin in MSYS2, for example: C:\msys64\mingw64
 
-So, it's all you need to build project. 
+So, it's all you need to build project. Use ``cmake --build .`` in your build folder.
+
+To install you will need to run MSYS2 MINGW64 terminal with administrator privileges or add sudo functionality into it. See [this thread](https://github.com/Brewtarget/brewtarget/issues/713#issuecomment-1398619055).  Use ``cmake --build . --target install``.  
+
+As of 2023-01-21 the MSYS2 MINGW64 will not assemble a package.  You need a few additional plugins and will need the i686 version of the above components.  See [this thread for plugins](https://github.com/Brewtarget/brewtarget/issues/714#issuecomment-1399169686) and [these for current package issues](https://github.com/Brewtarget/brewtarget/issues/711).

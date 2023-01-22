@@ -54,4 +54,4 @@ So, it's all you need to build project. Use ``cmake --build .`` in your build fo
 
 To install you will need to run MSYS2 MINGW64 terminal with administrator privileges or add sudo functionality into it. See [this thread](https://github.com/Brewtarget/brewtarget/issues/713#issuecomment-1398619055).  Use ``cmake --build . --target install``.  
 
-As of 2023-01-21 the MSYS2 MINGW64 will not assemble a package.  You need a few additional plugins and will need the i686 version of the above components.  See [this thread for plugins](https://github.com/Brewtarget/brewtarget/issues/714#issuecomment-1399169686) and [these for current package issues](https://github.com/Brewtarget/brewtarget/issues/711).
+As of 2023-01-21 the MSYS2 MINGW64 will not assemble a package.  You need a few additional plugins and will need the i686 version of the above components.  See [this thread for plugins](https://github.com/Brewtarget/brewtarget/issues/714#issuecomment-1399169686).  Use ``cmake --build . --target package``

@@ -21,6 +21,7 @@ Then, `git lg` will display a nicely-formatted graph of your local repository.
 If I don't have a personal fork of the brewtarget repository, I'd [make it](https://github.com/brewtarget/brewtarget). Let's say it's at `github.com/me/brewtarget.git`. To get a working copy on my machine:
 
     git clone http://github.com/me/brewtarget.git ~/brewtarget
+    cd ~/brewtarget
     git remote add upstream http://github.com/brewtarget/brewtarget.git
 
 will copy the repository to my local folder `~/brewtarget` and start me out in the `develop` branch. Never make changes to this branch since it is "owned" by the upstream brewtarget repository. The second command adds the alias `upstream` which points to the brewtarget repository.

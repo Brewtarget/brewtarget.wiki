@@ -1,7 +1,7 @@
 These notes are written on the assumption that you're developing on Linux.  Developing on Windows or Mac should be pretty similar, but a few of the details might differ slightly.  See [Building on Windows](https://github.com/Brewtarget/brewtarget/wiki/Building-on-Windows) for one way to get set up on Windows.
 
 ## Prerequisites
-To build Brewtarget, you will need a mainstream C++ compiler such as g++ or clang++, and a few other packages (see below on how to install):
+To build Brewtarget, you will need a mainstream C++ compiler such as g++ or clang++, and a few other packages (but see below on how to install most of them automatically):
 * [Python](https://www.python.org/) version 3.10 or newer
 * [CMake](https://cmake.org/) version 3.16 or newer
 * [Meson](https://mesonbuild.com/) version 0.63.0 or newer
@@ -12,7 +12,7 @@ To build Brewtarget, you will need a mainstream C++ compiler such as g++ or clan
 * [Doxygen](https://www.doxygen.nl/) to build the HTML documentation from special comments in the source code
 * [Qt](https://www.qt.io/develop) development libraries - version 6.2.4 or newer
 
-Once you have Python installed (eg via `sudo apt install python3` on Debian-based systems such as Ubuntu), you can use the `bt` script that ships with Brewtarget to install the other required packages: 
+Once you have Python installed (eg via `sudo apt install python3` on Debian-based systems such as Ubuntu), you can use the `bt` script that ships with Brewtarget to install the other required packages (including all the different parts of Qt that we need): 
 ```
 ./bt -v setup all
 ```

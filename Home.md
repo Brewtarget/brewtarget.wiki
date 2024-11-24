@@ -7,7 +7,6 @@
 
 ## Building and Packaging
 
-- [Building on Windows](https://github.com/Brewtarget/brewtarget/wiki/Building-on-Windows)
 - [Mac Packaging](https://github.com/Brewtarget/brewtarget/wiki/Mac-Packaging)
 - [Release Checks](https://github.com/Brewtarget/brewtarget/wiki/Release-Checks)
 - [Uploading and Releasing](https://github.com/Brewtarget/brewtarget/wiki/Uploading-and-Releasing)

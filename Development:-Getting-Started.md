@@ -32,11 +32,13 @@ The `bt` script also sets up the `mbuild` directory for building using Meson.  S
 
 If you would prefer to build with CMake then you need to do the following instead:
 
-    $ mkdir build
+    $ ./configure
     $ cd build
     $ cmake ..
     $ make
     $ sudo make install
+
+The `configure` script creates the `build` directory for building using CMake, and then sets up some CMake configuration.  Note that, on **Windows**, instead of running `cmake ..`, you want to run `cmake --build .`. 
 
 ## Mac
 

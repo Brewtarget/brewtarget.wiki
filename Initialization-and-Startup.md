@@ -6,9 +6,9 @@ Since this describes pieces of code, it is bound to be outdated at some point. M
 **main.cpp**
 1. Setting up QT application. (Which enables QTSettings)
 2. Parsing Command Line Options
-3. ```Bretarget::run```
+3. ```Application::run```
 
-**brewtarget.cpp(Brewtarget::run)**
+**Application.cpp(Application::run)**
 Initialize
   * Putting in place multi-instance lock (LINUX ONLY)
   * Setting User Directory
@@ -16,15 +16,13 @@ Initialize
   * Initialize Unit System
   * Load Translations
 
-**MainWindow.cpp(MainWindow::ctr)**
+**MainWindow.cpp(MainWindow::initialiseAndMakeVisible)**
 Construct main Window
   * Initialize DB Object
   * Construct all Editors
   * Connect signals and slots for all editor instances
-  * Return to ```Brewtarget::run```
+  * Return to ```Application::run```
 
-**brewtarget.cpp(Brewtarget::run)**
+**Application.cpp(Application::run)**
   * Checking for new version
   * Executing App
-
-
